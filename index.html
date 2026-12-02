@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#263b63">
+  <title>LeftyLines | 365 Days of Growth</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Georgia, serif;
+      background: #f4f6fb;
+      color: #26344d;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #263b63;
+      color: white;
+      padding: 25px 7%;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      margin-top: 8px;
+      color: #dce6ff;
+    }
+
+    main {
+      width: min(900px, 92%);
+      margin: 30px auto;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    select, button {
+      font: inherit;
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: 1px solid #cbd4e5;
+    }
+
+    select {
+      background: white;
+      color: #26344d;
+      max-width: 100%;
+    }
+
+    button {
+      background: #344f80;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #20385f;
+    }
+
+    .progress-card, .content-card {
+      background: white;
+      border-radius: 15px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 14px #172c5010;
+    }
+
+    .progress-track {
+      height: 9px;
+      background: #e6ebf4;
+      border-radius: 20px;
+      margin-top: 13px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #6384bd;
+      transition: width .3s;
+    }
+
+    .day-label {
+      color: #647ba5;
+      font-size: .9rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.7rem;
+      margin-bottom: 18px;
+      color: #263b63;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      color: #344f80;
+    }
+
+    .passage {
+      font-size: 1.12rem;
+      line-height: 2;
+      white-space: pre-line;
+      color: #344052;
+    }
+
+    ul {
+      padding-left: 22px;
+      line-height: 1.9;
+    }
+
+    .moral {
+      line-height: 1.8;
+      font-style: italic;
+    }
+
+    .affirmation {
+      background: #edf2fc;
+      border-left: 4px solid #6384bd;
+      padding: 18px;
+      border-radius: 8px;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .completed {
+      background: #e7f3ec;
+      color: #246341;
+      border: 1px solid #b9ddc6;
+      padding: 14px;
+      border-radius: 10px;
+      margin-top: 14px;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #77849b;
+      font-size: .9rem;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 22px 15px;
+      }
+
+      header h1 {
+        font-size: 1.65rem;
+      }
+
+      main {
+        width: 94%;
+        margin: 18px auto;
+      }
+
+      .progress-card, .content-card {
+        padding: 17px;
+      }
+
+      h2 {
+        font-size: 1.4rem;
+      }
+
+      .passage {
+        font-size: 1.05rem;
+      }
+
+      .top-bar {
+        align-items: stretch;
+      }
+
+      .top-bar select, .top-bar button {
+        width: 100%;
+      }
+
+      .actions button {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>LeftyLines</h1>
+  <p>365 Days of Growth · One Page at a Time</p>
+</header>
+
+<main>
+  <div class="top-bar">
+    <select id="daySelect" aria-label="Choose a practice day"></select>
+    <button onclick="goToToday()">Go to Today</button>
+  </div>
+
+  <section class="progress-card">
+    <strong>Your Writing Journey</strong>
+    <p id="progressText" style="margin-top:8px;">0 of 365 days completed</p>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </section>
+
+  <section class="content-card">
+    <p class="day-label" id="dayLabel">DAY 1 OF 365</p>
+    <h2 id="topicTitle">The Power of Small Beginnings</h2>
+    <p class="passage" id="passage"></p>
+  </section>
+
+  <section class="content-card">
+    <h3>Key Takeaways</h3>
+    <ul id="takeaways"></ul>
+  </section>
+
+  <section class="content-card">
+    <h3>Life Lesson</h3>
+    <p class="moral" id="moral"></p>
+  </section>
+
+  <section class="content-card">
+    <h3>Today's Affirmation</h3>
+    <p class="affirmation" id="affirmation"></p>
+  </section>
+
+  <div class="actions">
+    <button onclick="changeDay(-1)">← Previous Day</button>
+    <button onclick="markCompleted()" id="completeBtn">Mark as Completed ✓</button>
+    <button onclick="changeDay(1)">Next Day →</button>
+  </div>
+
+  <p class="completed" id="completedMessage">
+    Wonderful! Another day of progress. Keep going!
+  </p>
+</main>
+
+<footer>
+  LeftyLines · Small progress, stronger habits.
+</footer>
+
+<script>
+  const topics = [
+    {
+      title: "The Power of Small Beginnings",
+      passage: "Every meaningful journey begins with a small step. We often wait for the perfect moment, the perfect plan, or the perfect opportunity before starting something new. But progress does not require perfection. It requires the courage to begin.\n\nA small effort repeated every day can create a remarkable change over time. A single page of writing may seem ordinary, but it represents patience, discipline, and commitment. Instead of worrying about how far you have to go, focus on the step in front of you.\n\nRemember that every expert was once a beginner. Give yourself permission to learn slowly, make mistakes, and improve. The beginning may feel difficult, but every attempt makes the next one easier.",
+      takeaways: ["Start before you feel completely ready.", "Small efforts become meaningful through consistency.", "Mistakes are part of learning."],
+      moral: "Great achievements begin with small actions and the willingness to continue.",
+      affirmation: "I do not need to be perfect today. I only need to take one step forward."
+    },
+    {
+      title: "The Value of Patience",
+      passage: "Patience is the ability to continue calmly when results take time. In a world where everything seems immediate, waiting can feel uncomfortable. Yet the most valuable things in life often develop slowly.\n\nA seed does not become a tree overnight. It needs time, sunlight, water, and care. Personal growth works in the same way. Skills improve through practice, confidence grows through experience, and meaningful relationships develop through understanding.\n\nWhen progress feels slow, remember how much can change through steady effort. Do not compare your beginning with someone else's achievements. Respect your own pace and keep moving forward.",
+      takeaways: ["Growth takes time.", "Avoid comparing your journey with others.", "Consistency matters more than speed."],
+      moral: "Those who remain patient and persistent give themselves the opportunity to grow.",
+      affirmation: "I trust my journey and allow myself the time I need to improve."
+    },
+    {
+      title: "Learning from Mistakes",
+      passage: "Mistakes are a natural part of every learning experience. They can make us feel disappointed, but they also show us where improvement is possible. A mistake is not proof that we cannot succeed. It is information that can help us choose a better approach.\n\nWhen something goes wrong, pause and understand what happened. Instead of blaming yourself, identify what you can learn from the experience. People who achieve great things are not people who never fail. They are people who learn, adjust, and try again.\n\nEvery mistake can become a useful lesson when we face it with honesty and courage.",
+      takeaways: ["Accept mistakes without giving up.", "Understand what went wrong.", "Use experience to make better choices."],
+      moral: "A mistake becomes valuable when we learn from it.",
+      affirmation: "I learn from every experience and become stronger with each attempt."
+    }
+  ];
+
+  const themes = [
+    "The Importance of Discipline",
+    "Building Self-Confidence",
+    "The Beauty of Kindness",
+    "The Power of Gratitude",
+    "Managing Time Wisely",
+    "The Courage to Be Different",
+    "Listening with Understanding",
+    "The Value of Honesty",
+    "Dreams and Determination",
+    "Finding Joy in Simple Things",
+    "Respecting Others",
+    "The Strength of Teamwork",
+    "Developing Good Habits",
+    "Overcoming Fear",
+    "The Meaning of Success",
+    "Taking Responsibility",
+    "The Gift of Education",
+    "The Art of Communication",
+    "Staying Positive During Difficult Times",
+    "The Importance of Creativity",
+    "Being Independent",
+    "Helping Others",
+    "The Power of Focus",
+    "Protecting the Environment",
+    "Making Thoughtful Decisions",
+    "The Value of Friendship",
+    "Finding Your Purpose",
+    "Caring for Your Future",
+    "The Importance of Courage",
+    "Balancing Work and Rest",
+    "The Strength of Forgiveness",
+    "Respecting Differences",
+    "The Value of Simplicity",
+    "Learning Throughout Life",
+    "The Power of Imagination",
+    "Being Responsible Online",
+    "The Importance of Health",
+    "Turning Challenges into Opportunities",
+    "The Meaning of Freedom",
+    "The Value of Humility",
+    "Keeping Promises",
+    "The Importance of Self-Respect",
+    "Making Every Day Count",
+    "The Power of Hope",
+    "The Art of Problem Solving",
+    "Choosing Your Company Wisely",
+    "The Importance of Preparation",
+    "Being a Good Listener",
+    "The Value of Generosity",
+    "Building a Better Tomorrow"
+  ];
+
+  const lessons = [
+    "Progress begins when we choose to take action.",
+    "A thoughtful choice today can create a better tomorrow.",
+    "The way we treat others reflects our character.",
+    "Every experience gives us an opportunity to learn.",
+    "True strength comes from patience and perseverance."
+  ];
+
+  const affirmations = [
+    "I am learning, improving, and becoming more confident every day.",
+    "I have the patience to grow at my own pace.",
+    "My efforts matter, even when progress is not immediately visible.",
+    "I can face challenges with courage and a calm mind.",
+    "I choose progress over perfection."
+  ];
+
+  let currentDay = 1;
+  let completedDays = JSON.parse(localStorage.getItem("leftylinesCompleted") || "[]");
+
+  // Build 365 day entries. The first three have individually written passages.
+  const dailyContent = Array.from({ length: 365 }, (_, i) => {
+    if (i < topics.length) return topics[i];
+
+    const theme = themes[(i - topics.length) % themes.length];
+    const lesson = lessons[i % lessons.length];
+    const affirmation = affirmations[i % affirmations.length];
+
+    return {
+      title: theme,
+      passage: `${theme} is an important part of building a meaningful life. It influences the choices we make, the relationships we develop, and the way we respond to the world around us.\n\nThere are many opportunities to practise this quality in ordinary situations. We can begin by paying attention to our actions, thinking carefully before making decisions, and learning from the experiences that come our way. Even a small change in our behaviour can make a positive difference.\n\nGrowth is not always easy, but every sincere effort helps us become more thoughtful and capable. When we remain open to learning, we discover that improvement is possible at every stage of life.\n\n${lesson}`,
+      takeaways: [
+        `Understand why ${theme.toLowerCase()} matters.`,
+        "Practise this quality through everyday choices.",
+        "Stay open to learning and improvement."
+      ],
+      moral: lesson,
+      affirmation: affirmation
+    };
+  });
+
+  const daySelect = document.getElementById("daySelect");
+
+  for (let i = 1; i <= 365; i++) {
+    const option = document.createElement("option");
+    option.value = i;
+    option.textContent = "Day " + i;
+    daySelect.appendChild(option);
+  }
+
+  daySelect.addEventListener("change", () => {
+    currentDay = Number(daySelect.value);
+    renderDay();
+  });
+
+  function renderDay() {
+    const item = dailyContent[currentDay - 1];
+
+    document.getElementById("dayLabel").textContent = `DAY ${currentDay} OF 365`;
+    document.getElementById("topicTitle").textContent = item.title;
+    document.getElementById("passage").textContent = item.passage;
+    document.getElementById("moral").textContent = item.moral;
+    document.getElementById("affirmation").textContent = item.affirmation;
+
+    const list = document.getElementById("takeaways");
+    list.replaceChildren();
+
+    item.takeaways.forEach(point => {
+      const li = document.createElement("li");
+      li.textContent = point;
+      list.appendChild(li);
+    });
+
+    daySelect.value = currentDay;
+
+    const done = completedDays.includes(currentDay);
+    document.getElementById("completeBtn").textContent =
+      done ? "Completed ✓" : "Mark as Completed ✓";
+    document.getElementById("completedMessage").style.display =
+      done ? "block" : "none";
+
+    updateProgress();
+  }
+
+  function changeDay(amount) {
+    currentDay = Math.max(1, Math.min(365, currentDay + amount));
+    renderDay();
+  }
+
+  function goToToday() {
+    currentDay = Math.min(365, Math.floor(
+      (Date.now() - new Date(new Date().getFullYear(), 0, 1)) / 86400000
+    ) + 1);
+    renderDay();
+  }
+
+  function markCompleted() {
+    if (!completedDays.includes(currentDay)) {
+      completedDays.push(currentDay);
+      localStorage.setItem("leftylinesCompleted", JSON.stringify(completedDays));
+    }
+    renderDay();
+  }
+
+  function updateProgress() {
+    const count = completedDays.length;
+    document.getElementById("progressText").textContent =
+      `${count} of 365 days completed`;
+    document.getElementById("progressFill").style.width =
+      (count / 365 * 100) + "%";
+  }
+
+  renderDay();
+</script>
+</body>
+</html>
